@@ -11,3 +11,5 @@ deploy/*.local.json
 deployer.local.json
 *.local.json
 .DS_Store
+
+.vercel
