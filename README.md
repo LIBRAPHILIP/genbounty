@@ -2,6 +2,8 @@
 
 Source: https://github.com/LIBRAPHILIP/genbounty
 
+Live desk: https://genbounty.vercel.app
+
 GenBounty is a bug bounty desk where GenLayer is the source of truth. The scanner proposes candidate findings. The Intelligent Contract decides whether a finding is real, how severe it is, whether it is in scope, whether it is a duplicate, and whether escrow may be paid.
 
 A payout exists only when the on-chain status is `FINALIZED` and `payout_status` is `PAID`. `ELIGIBLE` is not a payment. `CONSENSUS_FAILED` holds the reservation. A validator disagreement does not commit, so the report and the reservation stay as they were.
