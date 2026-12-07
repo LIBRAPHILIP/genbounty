@@ -1,0 +1,88 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1114 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+48 750 Td
+(GenBounty candidate report) Tj
+T*
+(These are candidate findings. GenLayer is the source of truth for validity, severity, in-scope status, duplica) Tj
+T*
+(Target: examples\\token.sol) Tj
+T*
+(Generated: 2026-12-07T02:59:23+00:00) Tj
+T*
+() Tj
+T*
+(Tool token: ok \(3\)) Tj
+T*
+(Tool patterns: ok \(1\)) Tj
+T*
+() Tj
+T*
+(CRITICAL  open-mint in GenBountyToken.mint) Tj
+T*
+(mint is externally reachable without an onlyOwner-style modifier. An open mint can inflate supply if the body ) Tj
+T*
+(Detector: patterns/open-mint) Tj
+T*
+() Tj
+T*
+(HIGH  mint-authority in GenBountyToken.mint) Tj
+T*
+(External mint without an onlyOwner modifier.) Tj
+T*
+(Detector: token/mint-authority) Tj
+T*
+() Tj
+T*
+(MEDIUM  honeypot-indicators in GenBountyToken.transfer) Tj
+T*
+(Trading gate, blacklist, or max-transaction control is present.) Tj
+T*
+(Detector: token/honeypot-indicators) Tj
+T*
+() Tj
+T*
+(INFORMATIONAL  Ownership can be renounced) Tj
+T*
+(renounceOwnership is present. Whether the owner is already the zero address is an on-chain fact, not something) Tj
+T*
+(Detector: token/ownership) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Contents 2 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+6 0 obj
+<< /Title (GenBounty report) /Producer (GenBounty) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000001245 00000 n 
+0000001371 00000 n 
+0000001428 00000 n 
+0000001477 00000 n 
+trailer
+<< /Size 7 /Root 5 0 R /Info 6 0 R >>
+startxref
+1546
+%%EOF

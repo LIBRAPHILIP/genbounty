@@ -1,0 +1,12 @@
+[project]
+name = "genbounty"
+version = "1.0.0"
+description = "Scanner evidence for GenLayer bug-bounty adjudication. The contract decides."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+genbounty = "genbounty.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["genbounty*"]

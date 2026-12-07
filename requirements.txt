@@ -1,0 +1,9 @@
+# The scanner core uses the Python standard library only.
+# Optional detectors are separate programs. A missing binary is skipped.
+#
+#   pip install slither-analyzer mythril semgrep
+#   nuclei          https://github.com/projectdiscovery/nuclei
+#   aderyn          https://github.com/Cyfrin/aderyn
+#   echidna         https://github.com/crytic/echidna
+#   foundry         https://github.com/foundry-rs/foundry
+#   zap-baseline.py https://www.zaproxy.org/

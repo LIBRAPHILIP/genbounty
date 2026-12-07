@@ -1,0 +1,22 @@
+{
+  "name": "genbounty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GenBounty submits scanner evidence to a GenLayer Intelligent Contract. Validators decide validity, severity, scope, and payout.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4191",
+    "test": "node --test tests/receipt.node.test.js",
+    "test:py": "python -m unittest tests.test_contract_rules tests.test_slither_plugin tests.test_scanner",
+    "deploy:studionet": "node scripts/deploy.mjs studionet"
+  },
+  "dependencies": {
+    "genlayer-js": "^2.2.0",
+    "viem": "^2.55.10"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

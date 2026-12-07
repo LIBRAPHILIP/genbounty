@@ -1,0 +1,179 @@
+{
+  "schema": "genbounty.report.v1",
+  "banner": "These are candidate findings. GenLayer is the source of truth for validity, severity, in-scope status, duplicates, and payout eligibility.",
+  "generated_at": "2026-12-07T02:59:10+00:00",
+  "target": {
+    "ref": "examples\\vulnerable.sol",
+    "kind": "file",
+    "chain": "ethereum",
+    "address": ""
+  },
+  "scope": {
+    "name": "GenBountyVault public program",
+    "assets": [
+      {
+        "target": "GenBountyVault",
+        "type": "smart_contract",
+        "in_scope": true
+      },
+      {
+        "target": "https://app.example.com",
+        "type": "web",
+        "in_scope": true
+      },
+      {
+        "target": "https://blog.example.com",
+        "type": "web",
+        "in_scope": false
+      }
+    ],
+    "impacts": {
+      "critical": "Direct theft of user funds from GenBountyVault",
+      "high": "Theft of funds that needs a realistic precondition",
+      "medium": "Temporary freeze or a bounded loss",
+      "low": "Best-practice issues with no direct loss"
+    },
+    "out_of_scope": [
+      "phishing",
+      "centralization risk",
+      "testnet-only issues"
+    ],
+    "known_issues": [
+      "admin can pause withdrawals"
+    ]
+  },
+  "tools": [
+    {
+      "id": "patterns",
+      "status": "ok",
+      "detail": "2 candidate finding(s)",
+      "finding_count": 2,
+      "detectors_ran": [
+        "reentrancy-call-before-write",
+        "tx-origin-auth"
+      ],
+      "detectors_failed": [],
+      "command": []
+    },
+    {
+      "id": "slither",
+      "status": "skipped",
+      "detail": "Slither is not installed. Install slither-analyzer, or add the slither CLI to PATH. Other detectors still run.",
+      "finding_count": 0,
+      "detectors_ran": [],
+      "detectors_failed": [],
+      "command": []
+    },
+    {
+      "id": "token",
+      "status": "ok",
+      "detail": "0 candidate finding(s)",
+      "finding_count": 0,
+      "detectors_ran": [],
+      "detectors_failed": [],
+      "command": []
+    }
+  ],
+  "findings": [
+    {
+      "title": "reentrancy-call-before-write in GenBountyVault.withdraw",
+      "description": "External call happens before the balance write. A withdraw-style function sends value and only then updates storage. An external callee can re-enter.",
+      "severity_claimed": "high",
+      "steps_to_reproduce": "1. Open Target.sol:17 function withdraw.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+      "impact": "A withdraw-style function sends value and only then updates storage. An external callee can re-enter.",
+      "proof_of_concept": "{\n        uint256 amount = balances[msg.sender];\n        (bool ok,) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"send failed\");\n        balances[msg.sender] = 0;\n    }",
+      "affected_assets": [
+        "Target.sol"
+      ],
+      "evidence_urls": [],
+      "recommendation": "Update the balance before the external call, or use a reentrancy guard, then ask GenLayer to grade the impact.",
+      "detector_id": "reentrancy-call-before-write",
+      "plugin_id": "patterns",
+      "confidence": "medium",
+      "impact_score": "high",
+      "location": {
+        "file": "Target.sol",
+        "line": 17,
+        "contract": "GenBountyVault",
+        "function": "withdraw"
+      },
+      "evidence_snippet": "{\n        uint256 amount = balances[msg.sender];\n        (bool ok,) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"send failed\");\n        balances[msg.sender] = 0;\n    }",
+      "scope_hint": "candidate_in_scope",
+      "scope_note": "The matched asset is listed in scope. GenLayer still decides.",
+      "candidate_only": true,
+      "adjudication": "pending_genlayer"
+    },
+    {
+      "title": "tx-origin-auth in GenBountyVault.adminSweep",
+      "description": "Authorization uses tx.origin. tx.origin is the original signer, so a malicious contract in the call chain can pass the check.",
+      "severity_claimed": "high",
+      "steps_to_reproduce": "1. Open Target.sol:24 function adminSweep.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+      "impact": "tx.origin is the original signer, so a malicious contract in the call chain can pass the check.",
+      "proof_of_concept": "{\n        require(tx.origin == owner, \"not owner\");\n        (bool ok,) = to.call{value: address(this).balance}(\"\");\n        require(ok, \"sweep failed\");\n    }",
+      "affected_assets": [
+        "Target.sol"
+      ],
+      "evidence_urls": [],
+      "recommendation": "Authorize with msg.sender.",
+      "detector_id": "tx-origin-auth",
+      "plugin_id": "patterns",
+      "confidence": "medium",
+      "impact_score": "high",
+      "location": {
+        "file": "Target.sol",
+        "line": 24,
+        "contract": "GenBountyVault",
+        "function": "adminSweep"
+      },
+      "evidence_snippet": "{\n        require(tx.origin == owner, \"not owner\");\n        (bool ok,) = to.call{value: address(this).balance}(\"\");\n        require(ok, \"sweep failed\");\n    }",
+      "scope_hint": "candidate_in_scope",
+      "scope_note": "The matched asset is listed in scope. GenLayer still decides.",
+      "candidate_only": true,
+      "adjudication": "pending_genlayer"
+    }
+  ],
+  "submission": {
+    "title": "reentrancy-call-before-write in GenBountyVault.withdraw",
+    "description": "External call happens before the balance write. A withdraw-style function sends value and only then updates storage. An external callee can re-enter.",
+    "claimed_severity": "high",
+    "steps": "1. Open Target.sol:17 function withdraw.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+    "impact": "A withdraw-style function sends value and only then updates storage. An external callee can re-enter.",
+    "poc": "{\n        uint256 amount = balances[msg.sender];\n        (bool ok,) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"send failed\");\n        balances[msg.sender] = 0;\n    }",
+    "affected_assets": "Target.sol",
+    "evidence_urls": "",
+    "candidate_only": true,
+    "detector_id": "reentrancy-call-before-write",
+    "plugin_id": "patterns",
+    "scope_hint": "candidate_in_scope"
+  },
+  "submissions": [
+    {
+      "title": "reentrancy-call-before-write in GenBountyVault.withdraw",
+      "description": "External call happens before the balance write. A withdraw-style function sends value and only then updates storage. An external callee can re-enter.",
+      "claimed_severity": "high",
+      "steps": "1. Open Target.sol:17 function withdraw.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+      "impact": "A withdraw-style function sends value and only then updates storage. An external callee can re-enter.",
+      "poc": "{\n        uint256 amount = balances[msg.sender];\n        (bool ok,) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"send failed\");\n        balances[msg.sender] = 0;\n    }",
+      "affected_assets": "Target.sol",
+      "evidence_urls": "",
+      "candidate_only": true,
+      "detector_id": "reentrancy-call-before-write",
+      "plugin_id": "patterns",
+      "scope_hint": "candidate_in_scope"
+    },
+    {
+      "title": "tx-origin-auth in GenBountyVault.adminSweep",
+      "description": "Authorization uses tx.origin. tx.origin is the original signer, so a malicious contract in the call chain can pass the check.",
+      "claimed_severity": "high",
+      "steps": "1. Open Target.sol:24 function adminSweep.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+      "impact": "tx.origin is the original signer, so a malicious contract in the call chain can pass the check.",
+      "poc": "{\n        require(tx.origin == owner, \"not owner\");\n        (bool ok,) = to.call{value: address(this).balance}(\"\");\n        require(ok, \"sweep failed\");\n    }",
+      "affected_assets": "Target.sol",
+      "evidence_urls": "",
+      "candidate_only": true,
+      "detector_id": "tx-origin-auth",
+      "plugin_id": "patterns",
+      "scope_hint": "candidate_in_scope"
+    }
+  ]
+}

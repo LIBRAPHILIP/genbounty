@@ -1,0 +1,11 @@
+{
+  "primitive": "GenBounty",
+  "version": "1.0.0-genbounty",
+  "address": "0xFE3F30Fc79E379E49988F10b32CCD4b515c12E5E",
+  "chainId": 61999,
+  "network": "studionet",
+  "deployTx": "0x9da83d0f252520ec1896b3826b453e0c4a89eb3a56271554d585729e4bbac23b",
+  "explorer": "https://explorer-studio.genlayer.com/address/0xFE3F30Fc79E379E49988F10b32CCD4b515c12E5E",
+  "deployedAt": "2026-12-07T03:11:05.423Z",
+  "deployer": "0xC139e0aB286C932e21B5Ed6202925cE2F5B82E78"
+}

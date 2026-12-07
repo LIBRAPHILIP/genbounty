@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GenBounty — GenLayer decides the bounty</title>
+    <meta
+      name="description"
+      content="GenBounty sends scanner evidence to a GenLayer Intelligent Contract. Validators agree on validity, severity, scope, and whether the escrow can be paid."
+    />
+    <meta name="theme-color" content="#12140f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,460;6..72,560&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to adjudication</a>
+    <header class="top">
+      <a class="brand" href="#desk">
+        <img src="/favicon.svg" width="28" height="28" alt="" />
+        <span>
+          <strong>GenBounty</strong>
+          <em>Security · Bug bounty</em>
+        </span>
+      </a>
+      <nav>
+        <a href="#scan">Scan</a>
+        <a href="#program">Program</a>
+        <a href="#submit">Submit</a>
+        <a href="#desk">Adjudication</a>
+        <a href="https://github.com/LIBRAPHILIP/genbounty">GitHub</a>
+      </nav>
+      <div class="session">
+        <label class="sr" for="networkSelect">Network</label>
+        <select id="networkSelect">
+          <option value="studionet">Studionet</option>
+          <option value="bradbury">Bradbury</option>
+          <option value="localnet">Localnet</option>
+        </select>
+        <button type="button" class="ghost" id="btnEphemeral">Ephemeral account</button>
+        <button type="button" class="solid" id="btnWallet">Connect wallet</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow"><span class="pip" id="healthPip"></span><span id="healthText">Checking the contract</span></p>
+        <h1>The scanner proposes. GenLayer decides whether it pays.</h1>
+        <p class="lede">
+          Nuclei, Slither, and the other detectors only produce a candidate report. Validators
+          re-fetch the public evidence and agree on validity, severity, scope, and duplicates.
+          Escrow moves to the hunter only after the on-chain status is FINALIZED and the payout
+          status is PAID.
+        </p>
+        <dl class="facts">
+          <div><dt>Pays</dt><dd>FINALIZED and PAID</dd></div>
+          <div><dt>Holds</dt><dd>CONSENSUS_FAILED</dd></div>
+          <div><dt>Disagreement</dt><dd>Transaction does not commit</dd></div>
+        </dl>
+        <p class="account-line" id="accountLine">No account yet. Studionet can fund an ephemeral account.</p>
+        <form class="address-row" id="addressForm">
+          <label for="contractInput">Contract</label>
+          <input id="contractInput" name="address" autocomplete="off" spellcheck="false" placeholder="Deploy, or paste a 0x address" />
+          <button type="submit" class="ghost">Use</button>
+          <button type="button" class="ghost" id="btnClearAddress">Reset</button>
+        </form>
+      </section>
+
+      <section class="grid">
+        <article id="scan">
+          <h2>Detection</h2>
+          <p class="note">Candidates only. A scope hint is not an in-scope decision.</p>
+          <form id="scanForm">
+            <label for="scanTarget">Target</label>
+            <input id="scanTarget" value="examples/vulnerable.sol" />
+            <label for="scanPlugins">Plugins</label>
+            <input id="scanPlugins" value="patterns,slither,token" />
+            <label for="scanDetectors">Slither detectors</label>
+            <input id="scanDetectors" value="high" />
+            <div class="row">
+              <button type="submit" class="solid">Run scan</button>
+              <button type="button" class="ghost" id="btnLoadVault">Load vault report</button>
+              <button type="button" class="ghost" id="btnLoadToken">Load token report</button>
+            </div>
+          </form>
+          <p id="scanStatus" class="note">The scan API is http://127.0.0.1:8787. Start it with python -m genbounty serve.</p>
+          <div id="scanTools"></div>
+          <div id="scanFindings"></div>
+        </article>
+
+        <article id="program">
+          <h2>Program escrow</h2>
+          <p class="note">The sponsor locks GEN. The top severity price must fit inside the escrow.</p>
+          <form id="programForm">
+            <label for="programName">Name</label>
+            <input id="programName" value="GenBountyVault public program" />
+            <label for="scopeUrl">Scope URL</label>
+            <input id="scopeUrl" value="https://docs.genlayer.com" />
+            <label for="assets">Assets</label>
+            <input id="assets" value="GenBountyVault" />
+            <label for="rules">Rules</label>
+            <textarea id="rules" rows="4">Rewards follow the on-chain decision. The scanner only proposes evidence. Critical means direct theft of user funds from GenBountyVault.</textarea>
+            <label for="outOfScope">Out of scope</label>
+            <input id="outOfScope" value="phishing, centralization risk, testnet-only issues" />
+            <label for="knownIssues">Known issues</label>
+            <input id="knownIssues" value="admin can pause withdrawals" />
+            <div class="prices">
+              <label>Critical wei<input id="priceCritical" value="50000000000000000" /></label>
+              <label>High wei<input id="priceHigh" value="20000000000000000" /></label>
+              <label>Medium wei<input id="priceMedium" value="10000000000000000" /></label>
+              <label>Low wei<input id="priceLow" value="5000000000000000" /></label>
+            </div>
+            <label for="escrowWei">Escrow wei sent with this transaction</label>
+            <input id="escrowWei" value="50000000000000000" />
+            <label for="appealWindow">Appeal window seconds</label>
+            <input id="appealWindow" value="86400" />
+            <label for="maxAppeals">Max appeals</label>
+            <input id="maxAppeals" value="2" />
+            <button type="submit" class="solid">Create program</button>
+          </form>
+          <div class="row">
+            <button type="button" class="ghost" id="btnRefreshPrograms">Refresh programs</button>
+          </div>
+          <div id="programList"></div>
+          <form id="sponsorForm" class="sponsor">
+            <label for="sponsorProgram">Program id</label>
+            <input id="sponsorProgram" value="0" />
+            <label for="fundWei">Fund wei</label>
+            <input id="fundWei" value="20000000000000000" />
+            <label for="withdrawWei">Withdraw unreserved wei</label>
+            <input id="withdrawWei" value="10000000000000000" />
+            <div class="row">
+              <button type="button" class="ghost" id="btnFund">Fund</button>
+              <button type="button" class="ghost" id="btnWithdraw">Withdraw</button>
+              <button type="button" class="ghost" id="btnPause">Pause</button>
+              <button type="button" class="ghost" id="btnResume">Resume</button>
+            </div>
+          </form>
+        </article>
+
+        <article id="submit">
+          <h2>Candidate report</h2>
+          <p class="note" id="candidateNote">Nothing loaded. A filled form is still only a candidate.</p>
+          <form id="reportForm">
+            <label for="reportProgramId">Program id</label>
+            <input id="reportProgramId" value="0" />
+            <label for="title">Title</label>
+            <input id="title" />
+            <label for="claimedSeverity">Claimed severity</label>
+            <select id="claimedSeverity">
+              <option>critical</option>
+              <option selected>high</option>
+              <option>medium</option>
+              <option>low</option>
+              <option>informational</option>
+              <option>none</option>
+            </select>
+            <label for="description">Description</label>
+            <textarea id="description" rows="3"></textarea>
+            <label for="steps">Steps</label>
+            <textarea id="steps" rows="3"></textarea>
+            <label for="impact">Impact</label>
+            <textarea id="impact" rows="2"></textarea>
+            <label for="poc">Proof of concept</label>
+            <textarea id="poc" rows="4"></textarea>
+            <label for="affectedAssets">Affected assets</label>
+            <input id="affectedAssets" />
+            <label for="evidenceUrls">Evidence URLs, comma-separated https</label>
+            <input id="evidenceUrls" placeholder="https://docs.genlayer.com" />
+            <label for="deadlineSecs">Adjudication window seconds</label>
+            <input id="deadlineSecs" value="86400" />
+            <button type="submit" class="solid">Submit to GenLayer</button>
+          </form>
+        </article>
+      </section>
+
+      <section id="desk">
+        <header class="desk-head">
+          <div>
+            <h2>Adjudication</h2>
+            <p class="note">Status, failure reason, and next actions come from the contract.</p>
+          </div>
+          <form id="lookupForm" class="lookup">
+            <label for="reportId">Report id</label>
+            <input id="reportId" value="0" />
+            <button type="submit" class="solid">Read on-chain</button>
+            <button type="button" class="ghost" id="btnFixture">Preview failure fixture</button>
+          </form>
+        </header>
+        <p id="sourceBanner" class="banner">No report loaded.</p>
+        <div class="status-board">
+          <p id="statusChip" class="status">No status</p>
+          <dl id="decisionFacts"></dl>
+        </div>
+        <p id="payoutLine" class="payout">No payout.</p>
+        <section id="failureBox" hidden>
+          <h3>Failure reason</h3>
+          <p id="failureReason"></p>
+          <p id="failureNote" class="note"></p>
+        </section>
+        <section>
+          <h3>Next actions</h3>
+          <div id="actionBar"></div>
+          <label for="actionReason">Reason for appeal or escalation</label>
+          <textarea id="actionReason" rows="2"></textarea>
+          <label for="actionUrl">Extra https URL</label>
+          <input id="actionUrl" placeholder="https://docs.genlayer.com" />
+          <p id="localNote" class="note"></p>
+        </section>
+        <section id="protocolBox" hidden>
+          <h3>Transaction result</h3>
+          <p id="protocolReason"></p>
+          <p id="protocolNote" class="note"></p>
+          <p id="protocolLink"></p>
+          <ul id="votes"></ul>
+        </section>
+        <div class="row">
+          <button type="button" class="ghost" id="btnRefreshReports">Refresh reports</button>
+        </div>
+        <div id="reportList"></div>
+        <pre id="log" class="log" aria-live="polite"></pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,224 @@
+{
+  "schema": "genbounty.report.v1",
+  "banner": "These are candidate findings. GenLayer is the source of truth for validity, severity, in-scope status, duplicates, and payout eligibility.",
+  "generated_at": "2026-12-07T02:59:23+00:00",
+  "target": {
+    "ref": "examples\\token.sol",
+    "kind": "file",
+    "chain": "ethereum",
+    "address": ""
+  },
+  "scope": {},
+  "tools": [
+    {
+      "id": "token",
+      "status": "ok",
+      "detail": "3 candidate finding(s)",
+      "finding_count": 3,
+      "detectors_ran": [
+        "honeypot-indicators",
+        "mint-authority",
+        "ownership"
+      ],
+      "detectors_failed": [],
+      "command": []
+    },
+    {
+      "id": "patterns",
+      "status": "ok",
+      "detail": "1 candidate finding(s)",
+      "finding_count": 1,
+      "detectors_ran": [
+        "open-mint"
+      ],
+      "detectors_failed": [],
+      "command": []
+    }
+  ],
+  "findings": [
+    {
+      "title": "open-mint in GenBountyToken.mint",
+      "description": "mint is externally reachable without an onlyOwner-style modifier. An open mint can inflate supply if the body does not apply its own auth.",
+      "severity_claimed": "critical",
+      "steps_to_reproduce": "1. Open Target.sol:18 function mint.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+      "impact": "An open mint can inflate supply if the body does not apply its own auth.",
+      "proof_of_concept": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+      "affected_assets": [
+        "Target.sol"
+      ],
+      "evidence_urls": [],
+      "recommendation": "Confirm the function body. If mint is ungated, treat it as a candidate critical and let GenLayer decide.",
+      "detector_id": "open-mint",
+      "plugin_id": "patterns",
+      "confidence": "medium",
+      "impact_score": "critical",
+      "location": {
+        "file": "Target.sol",
+        "line": 18,
+        "contract": "GenBountyToken",
+        "function": "mint"
+      },
+      "evidence_snippet": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+      "scope_hint": "unreviewed",
+      "scope_note": "",
+      "candidate_only": true,
+      "adjudication": "pending_genlayer"
+    },
+    {
+      "title": "mint-authority in GenBountyToken.mint",
+      "description": "External mint without an onlyOwner modifier.",
+      "severity_claimed": "high",
+      "steps_to_reproduce": "Read Target.sol around the matched token control.",
+      "impact": "External mint without an onlyOwner modifier.",
+      "proof_of_concept": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+      "affected_assets": [
+        "Target.sol"
+      ],
+      "evidence_urls": [],
+      "recommendation": "Confirm whether another modifier or a role check gates this mint.",
+      "detector_id": "mint-authority",
+      "plugin_id": "token",
+      "confidence": "low",
+      "impact_score": "high",
+      "location": {
+        "file": "Target.sol",
+        "line": 18,
+        "contract": "GenBountyToken",
+        "function": "mint"
+      },
+      "evidence_snippet": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+      "scope_hint": "unreviewed",
+      "scope_note": "",
+      "candidate_only": true,
+      "adjudication": "pending_genlayer"
+    },
+    {
+      "title": "honeypot-indicators in GenBountyToken.transfer",
+      "description": "Trading gate, blacklist, or max-transaction control is present.",
+      "severity_claimed": "medium",
+      "steps_to_reproduce": "Read Target.sol around the matched token control.",
+      "impact": "Trading gate, blacklist, or max-transaction control is present.",
+      "proof_of_concept": "{\n        require(!blacklist[msg.sender], \"blocked\");\n        require(tradingOpen, \"closed\");\n        balanceOf[msg.sender] -= amount;\n        balanceOf[to] += amount;\n        return true;\n    }",
+      "affected_assets": [
+        "Target.sol"
+      ],
+      "evidence_urls": [],
+      "recommendation": "These controls are sometimes legitimate. GenLayer has to read the scope.",
+      "detector_id": "honeypot-indicators",
+      "plugin_id": "token",
+      "confidence": "low",
+      "impact_score": "medium",
+      "location": {
+        "file": "Target.sol",
+        "line": 23,
+        "contract": "GenBountyToken",
+        "function": "transfer"
+      },
+      "evidence_snippet": "{\n        require(!blacklist[msg.sender], \"blocked\");\n        require(tradingOpen, \"closed\");\n        balanceOf[msg.sender] -= amount;\n        balanceOf[to] += amount;\n        return true;\n    }",
+      "scope_hint": "unreviewed",
+      "scope_note": "",
+      "candidate_only": true,
+      "adjudication": "pending_genlayer"
+    },
+    {
+      "title": "Ownership can be renounced",
+      "description": "renounceOwnership is present. Whether the owner is already the zero address is an on-chain fact, not something this text can prove.",
+      "severity_claimed": "informational",
+      "steps_to_reproduce": "Read Target.sol around the matched token control.",
+      "impact": "renounceOwnership is present. Whether the owner is already the zero address is an on-chain fact, not something this text can prove.",
+      "proof_of_concept": "renounceOwnership",
+      "affected_assets": [
+        "Target.sol"
+      ],
+      "evidence_urls": [],
+      "recommendation": "Read the current owner from chain state and include that in the evidence URL.",
+      "detector_id": "ownership",
+      "plugin_id": "token",
+      "confidence": "low",
+      "impact_score": "informational",
+      "location": {
+        "file": "Target.sol",
+        "line": 1,
+        "contract": "",
+        "function": "renounceOwnership"
+      },
+      "evidence_snippet": "renounceOwnership",
+      "scope_hint": "unreviewed",
+      "scope_note": "",
+      "candidate_only": true,
+      "adjudication": "pending_genlayer"
+    }
+  ],
+  "submission": {
+    "title": "open-mint in GenBountyToken.mint",
+    "description": "mint is externally reachable without an onlyOwner-style modifier. An open mint can inflate supply if the body does not apply its own auth.",
+    "claimed_severity": "critical",
+    "steps": "1. Open Target.sol:18 function mint.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+    "impact": "An open mint can inflate supply if the body does not apply its own auth.",
+    "poc": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+    "affected_assets": "Target.sol",
+    "evidence_urls": "",
+    "candidate_only": true,
+    "detector_id": "open-mint",
+    "plugin_id": "patterns",
+    "scope_hint": "unreviewed"
+  },
+  "submissions": [
+    {
+      "title": "open-mint in GenBountyToken.mint",
+      "description": "mint is externally reachable without an onlyOwner-style modifier. An open mint can inflate supply if the body does not apply its own auth.",
+      "claimed_severity": "critical",
+      "steps": "1. Open Target.sol:18 function mint.\n2. Read the highlighted control flow.\n3. Submit the candidate to GenLayer with this snippet as the proof of concept.",
+      "impact": "An open mint can inflate supply if the body does not apply its own auth.",
+      "poc": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+      "affected_assets": "Target.sol",
+      "evidence_urls": "",
+      "candidate_only": true,
+      "detector_id": "open-mint",
+      "plugin_id": "patterns",
+      "scope_hint": "unreviewed"
+    },
+    {
+      "title": "mint-authority in GenBountyToken.mint",
+      "description": "External mint without an onlyOwner modifier.",
+      "claimed_severity": "high",
+      "steps": "Read Target.sol around the matched token control.",
+      "impact": "External mint without an onlyOwner modifier.",
+      "poc": "{\n        totalSupply += amount;\n        balanceOf[to] += amount;\n    }",
+      "affected_assets": "Target.sol",
+      "evidence_urls": "",
+      "candidate_only": true,
+      "detector_id": "mint-authority",
+      "plugin_id": "token",
+      "scope_hint": "unreviewed"
+    },
+    {
+      "title": "honeypot-indicators in GenBountyToken.transfer",
+      "description": "Trading gate, blacklist, or max-transaction control is present.",
+      "claimed_severity": "medium",
+      "steps": "Read Target.sol around the matched token control.",
+      "impact": "Trading gate, blacklist, or max-transaction control is present.",
+      "poc": "{\n        require(!blacklist[msg.sender], \"blocked\");\n        require(tradingOpen, \"closed\");\n        balanceOf[msg.sender] -= amount;\n        balanceOf[to] += amount;\n        return true;\n    }",
+      "affected_assets": "Target.sol",
+      "evidence_urls": "",
+      "candidate_only": true,
+      "detector_id": "honeypot-indicators",
+      "plugin_id": "token",
+      "scope_hint": "unreviewed"
+    },
+    {
+      "title": "Ownership can be renounced",
+      "description": "renounceOwnership is present. Whether the owner is already the zero address is an on-chain fact, not something this text can prove.",
+      "claimed_severity": "informational",
+      "steps": "Read Target.sol around the matched token control.",
+      "impact": "renounceOwnership is present. Whether the owner is already the zero address is an on-chain fact, not something this text can prove.",
+      "poc": "renounceOwnership",
+      "affected_assets": "Target.sol",
+      "evidence_urls": "",
+      "candidate_only": true,
+      "detector_id": "ownership",
+      "plugin_id": "token",
+      "scope_hint": "unreviewed"
+    }
+  ]
+}

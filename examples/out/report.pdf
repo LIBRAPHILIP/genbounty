@@ -1,0 +1,74 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 868 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+48 750 Td
+(GenBounty candidate report) Tj
+T*
+(These are candidate findings. GenLayer is the source of truth for validity, severity, in-scope status, duplica) Tj
+T*
+(Target: examples\\vulnerable.sol) Tj
+T*
+(Generated: 2026-12-07T02:59:10+00:00) Tj
+T*
+() Tj
+T*
+(Tool patterns: ok \(2\)) Tj
+T*
+(Tool slither: skipped \(0\)) Tj
+T*
+(Tool token: ok \(0\)) Tj
+T*
+() Tj
+T*
+(HIGH  reentrancy-call-before-write in GenBountyVault.withdraw) Tj
+T*
+(External call happens before the balance write. A withdraw-style function sends value and only then updates st) Tj
+T*
+(Detector: patterns/reentrancy-call-before-write) Tj
+T*
+() Tj
+T*
+(HIGH  tx-origin-auth in GenBountyVault.adminSweep) Tj
+T*
+(Authorization uses tx.origin. tx.origin is the original signer, so a malicious contract in the call chain can ) Tj
+T*
+(Detector: patterns/tx-origin-auth) Tj
+T*
+() Tj
+T*
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Contents 2 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+4 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+6 0 obj
+<< /Title (GenBounty report) /Producer (GenBounty) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000998 00000 n 
+0000001124 00000 n 
+0000001181 00000 n 
+0000001230 00000 n 
+trailer
+<< /Size 7 /Root 5 0 R /Info 6 0 R >>
+startxref
+1299
+%%EOF

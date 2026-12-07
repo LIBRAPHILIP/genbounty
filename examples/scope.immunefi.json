@@ -1,0 +1,34 @@
+{
+  "name": "GenBountyVault public program",
+  "assets": [
+    {
+      "target": "GenBountyVault",
+      "type": "smart_contract",
+      "in_scope": true
+    },
+    {
+      "target": "https://app.example.com",
+      "type": "web",
+      "in_scope": true
+    },
+    {
+      "target": "https://blog.example.com",
+      "type": "web",
+      "in_scope": false
+    }
+  ],
+  "impacts": {
+    "critical": "Direct theft of user funds from GenBountyVault",
+    "high": "Theft of funds that needs a realistic precondition",
+    "medium": "Temporary freeze or a bounded loss",
+    "low": "Best-practice issues with no direct loss"
+  },
+  "out_of_scope": [
+    "phishing",
+    "centralization risk",
+    "testnet-only issues"
+  ],
+  "known_issues": [
+    "admin can pause withdrawals"
+  ]
+}
